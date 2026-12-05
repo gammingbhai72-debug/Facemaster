@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050508">
+<title>FaceMeter — See Your Structure Clearly</title>
+<style>
+:root{--bg:#050508;--panel:#15151b;--panel2:#202027;--text:#f5f3fa;--muted:#a6a2b0;--violet:#9d00ff;--blue:#245cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;overflow-x:hidden;position:relative}
+.fluid-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#050508;transform:translateZ(0);}
+.fluid-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 10%,#050508a8 78%);z-index:3}
+.fluid-blob{position:absolute;width:68vw;height:68vw;min-width:460px;min-height:460px;max-width:1050px;max-height:1050px;opacity:.58;will-change:transform,border-radius;background-size:180% 180%;}
+.fluid-blob.one{left:-22%;top:-35%;background:radial-gradient(ellipse at 42% 44%,#326cff 0%,#2445c7 22%,#13246c 45%,transparent 70%);animation:liquidOne 13s ease-in-out infinite alternate;}
+.fluid-blob.two{right:-25%;top:-4%;background:radial-gradient(ellipse at 48% 48%,#a12cff 0%,#7420bd 25%,#40106f 48%,transparent 70%);animation:liquidTwo 16s ease-in-out infinite alternate}
+.fluid-blob.three{left:12%;bottom:-55%;background:radial-gradient(ellipse at 50% 45%,#3d5eff 0%,#4930ad 27%,#25104c 48%,transparent 72%);animation:liquidThree 19s ease-in-out infinite alternate}
+.fluid-glow{position:absolute;inset:-30%;z-index:2;opacity:.22;filter:blur(65px);background:conic-gradient(from 30deg at 50% 50%,transparent 0deg,#265cff 65deg,transparent 135deg,#9227dc 210deg,transparent 300deg);animation:current 28s linear infinite}
+@keyframes liquidOne{0%{transform:translate3d(-3vw,-2vh,0) rotate(0deg) scale(1);border-radius:40% 60% 62% 38%/45% 42% 58% 55%}50%{border-radius:62% 38% 42% 58%/58% 62% 38% 42%}100%{transform:translate3d(32vw,22vh,0) rotate(42deg) scale(1.24);border-radius:48% 52% 66% 34%/64% 36% 54% 46%}}
+@keyframes liquidTwo{0%{transform:translate3d(3vw,-2vh,0) rotate(0deg) scale(1.12);border-radius:58% 42% 45% 55%/42% 58% 42% 58%}100%{transform:translate3d(-34vw,25vh,0) rotate(-48deg) scale(.94);border-radius:40% 60% 62% 38%/60% 40% 62% 38%}}
+@keyframes liquidThree{0%{transform:translate3d(-4vw,2vh,0) rotate(-18deg) scale(.94);border-radius:44% 56% 62% 38%/62% 42% 58% 38%}100%{transform:translate3d(27vw,-29vh,0) rotate(35deg) scale(1.26);border-radius:64% 36% 44% 56%/44% 62% 38% 56%}}
+@keyframes current{from{transform:rotate(0deg) scale(1)}to{transform:rotate(360deg) scale(1.1)}}
+header,main,footer{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.fluid-blob,.fluid-glow{animation:none;transform:none}}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,84px);border-bottom:1px solid #ffffff12;background:#05050870;backdrop-filter:blur(16px)}
+.brand{font-size:21px;font-weight:850;letter-spacing:-.8px}.brand span{color:#b34cff}
+.pill{font-size:11px;color:#d7c6e8;border:1px solid #9d00ff55;padding:8px 12px;border-radius:99px;letter-spacing:1.2px;text-transform:uppercase}
+main{width:min(1080px,calc(100% - 36px));margin:0 auto;padding:74px 0 70px}
+.hero{text-align:center;max-width:800px;margin:0 auto 52px}
+.eyebrow{color:#c08cff;text-transform:uppercase;letter-spacing:2.8px;font-size:11px;font-weight:750}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-3.8px;margin:20px 0 18px;font-weight:900}
+h1 .shine{background:linear-gradient(100deg,#fff 8%,#bca0ff 45%,#6f9dff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b4b0bd;font-size:clamp(15px,2vw,18px);line-height:1.7;max-width:650px;margin:0 auto}
+.panel{max-width:760px;margin:auto;background:linear-gradient(145deg,#1b1b23ed,#101015f2);border:1px solid #ffffff1c;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 24px 100px #0009,0 0 45px #6d16b51a;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0 20% auto;height:1px;background:linear-gradient(90deg,transparent,#a34cff,transparent)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.panel-head h2{margin:0;font-size:20px;letter-spacing:-.5px}
+.step{font-size:11px;color:#b6a9c8;background:#ffffff0b;padding:7px 10px;border-radius:8px}
+.drop{border:1px dashed #8d5ab9a8;border-radius:17px;min-height:225px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(ellipse at 50% 0%,#7824a51c,transparent 65%),#09090e;transition:.2s}
+.drop.drag{border-color:#c16aff;background:#251333}
+.upload-icon{width:52px;height:52px;border-radius:16px;background:#9d00ff1c;border:1px solid #a94cff55;display:grid;place-items:center;margin:0 auto 15px;color:#d4a5ff;font-size:25px}
+.drop h3{margin:0 0 8px;font-size:17px}.drop p{margin:0;color:#9d98a8;font-size:13px;line-height:1.6}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:19px}
+button{border:0;cursor:pointer;font:inherit}
+.btn{border-radius:11px;padding:12px 18px;font-size:13px;font-weight:750;transition:.18s}
+.primary{background:linear-gradient(110deg,#8b16e8,#5546ec);color:white;box-shadow:0 8px 24px #7112c544}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.secondary{background:#ffffff0b;border:1px solid #ffffff20;color:#eee}
+.secondary:hover{background:#ffffff15}
+#fileInput{display:none}
+.preview-wrap{display:none;margin-top:18px;padding:13px;background:#09090e;border:1px solid #ffffff18;border-radius:14px}
+.preview-wrap.show{display:flex;align-items:center;gap:14px}
+.preview-wrap img{width:74px;height:74px;object-fit:cover;border-radius:10px;background:#222}
+.file-meta{min-width:0;flex:1}.file-meta strong{display:block;font-size:13px;overflow-wrap:anywhere}.file-meta small{display:block;color:#9691a0;margin-top:5px}
+.remove{color:#ff9aab;background:#ff526a14;border:1px solid #ff526a30;border-radius:9px;padding:8px 11px;font-size:12px}
+.age{display:flex;align-items:flex-start;gap:10px;color:#aaa5b2;font-size:12px;line-height:1.55;margin:19px 2px 0}
+.age input{accent-color:#9d00ff;margin-top:3px;width:16px;height:16px;flex:none}
+.notice{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#291c0b;border:1px solid #8b612d;color:#f3d7a6;font-size:12px;line-height:1.5}
+.notice.show{display:block}
+.analyze{width:100%;margin-top:17px;padding:15px;border-radius:12px;background:linear-gradient(100deg,#7411c5,#4c3ed6);color:#fff;font-weight:800;letter-spacing:.2px;opacity:.42;cursor:not-allowed}
+.analyze.ready{opacity:1;cursor:pointer;box-shadow:0 8px 30px #7112c544}
+.status{display:none;margin-top:13px;text-align:center;color:#c9b5e2;font-size:13px;line-height:1.6}
+.status.show{display:block}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:22px auto 0}
+.feature{background:#111117b8;border:1px solid #ffffff12;border-radius:14px;padding:16px}
+.feature b{display:block;font-size:12px;margin-bottom:6px}.feature span{color:#9691a0;font-size:11px;line-height:1.5}
+footer{text-align:center;color:#716c7a;font-size:11px;padding:0 20px 30px}
+@media(max-width:620px){header{height:64px}.pill{font-size:9px;padding:7px 9px}main{padding-top:54px}.hero{margin-bottom:34px}h1{letter-spacing:-2.4px}.features{grid-template-columns:1fr}.panel{border-radius:19px}.drop{min-height:205px}}
+</style>
+</head>
+<body>
+<div class="fluid-bg" aria-hidden="true">
+
+  <div class="fluid-blob one"></div>
+  <div class="fluid-blob two"></div>
+  <div class="fluid-blob three"></div>
+  <div class="fluid-glow"></div>
+</div>
+<header><div class="brand">FACE<span>METER</span></div><div class="pill">AI facial structure analysis</div></header>
+<main>
+<section class="hero">
+  <div class="eyebrow">A clearer look at facial structure</div>
+  <h1>Understand your face.<br><span class="shine">Beyond first impressions.</span></h1>
+  <p class="sub">Explore visible facial structure with an individualized AI-assisted breakdown and styling guidance grounded in your features.</p>
+</section>
+<section class="panel" aria-label="Photo upload">
+  <div class="panel-head"><h2>Start your analysis</h2><span class="step">01 / UPLOAD</span></div>
+  <div class="drop" id="drop">
+    <div>
+      <div class="upload-icon">↑</div>
+      <h3>Drop your photo here</h3>
+      <p>Choose one clear, front-facing photo.<br>JPG, PNG, WEBP, HEIC, AVIF, GIF, BMP, TIFF and ICO · Up to 15 MB</p>
+      <div class="actions">
+        <button class="btn primary" id="galleryBtn">Choose from gallery</button>
+        <button class="btn secondary" id="cameraBtn">Use camera</button>
+      </div>
+    </div>
+  </div>
+  <input id="fileInput" type="file" accept="image/*">
+  <input id="cameraInput" type="file" accept="image/*" capture="user" style="display:none">
+  <div class="preview-wrap" id="previewWrap">
+    <img id="preview" alt="Selected photo preview">
+    <div class="file-meta"><strong id="fileName"></strong><small id="fileSize"></small></div>
+    <button class="remove" id="removeBtn">Remove</button>
+  </div>
+  <label class="age"><input type="checkbox" id="ageCheck"><span>I confirm that I am 18 years of age or older. Full facial structure scoring is available only to adults. Under-18 users will not receive attractiveness or beauty scores.</span></label>
+  <div class="notice" id="notice" role="status"></div>
+  <button class="analyze" id="analyzeBtn" disabled>Continue to analysis</button>
+  <div class="status" id="status" aria-live="polite"></div>
+</section>
+<section id="results" class="panel" style="display:none;margin-top:24px">
+  <div class="panel-head"><h2>Your facial structure report</h2><span class="step">02 / RESULTS</span></div>
+  <div id="overall" style="font-size:42px;font-weight:900;letter-spacing:-2px"></div>
+  <p id="limitations" class="sub" style="font-size:13px;text-align:left;margin:8px 0 20px"></p>
+  <div id="categoryResults"></div>
+  <h3 style="margin-top:24px">Styling recommendations</h3>
+  <div id="stylingResults"></div>
+</section>
+<section class="features">
+  <div class="feature"><b>Feature-by-feature</b><span>Nine distinct facial structure categories, assessed individually.</span></div>
+  <div class="feature"><b>Photo-specific</b><span>No preset scores or copy-pasted reports. Unclear features should be marked uncertain.</span></div>
+  <div class="feature"><b>Privacy-first intent</b><span>Designed for one photo at a time, with no report download or public gallery.</span></div>
+</section>
+</main>
+<footer>FaceMeter is an informational visual assessment, not a scientific or medical measurement.</footer>
+<script>
+const fileInput=document.getElementById('fileInput'),cameraInput=document.getElementById('cameraInput'),drop=document.getElementById('drop'),previewWrap=document.getElementById('previewWrap'),preview=document.getElementById('preview'),fileName=document.getElementById('fileName'),fileSize=document.getElementById('fileSize'),ageCheck=document.getElementById('ageCheck'),analyzeBtn=document.getElementById('analyzeBtn'),notice=document.getElementById('notice'),status=document.getElementById('status');
+let selected=null,objectUrl=null;
+function message(text){notice.textContent=text;notice.classList.add('show')}
+function clearMessage(){notice.textContent='';notice.classList.remove('show')}
+function update(){const ready=!!selected&&ageCheck.checked;analyzeBtn.disabled=!ready;analyzeBtn.classList.toggle('ready',ready)}
+function acceptFile(file){
+ clearMessage();status.classList.remove('show');
+ if(!file)return;
+ const allowedExt=/\.(jpe?g|png|webp|heic|heif|avif|gif|bmp|tiff?|ico)$/i;
+ if(!(file.type.startsWith('image/')||allowedExt.test(file.name))){message('Unsupported file. Choose JPG, PNG, WEBP, HEIC, HEIF, AVIF, GIF, BMP, TIFF or ICO.');return}
+ if(file.size>15*1024*1024){message('This image is larger than 15 MB. Choose a smaller image.');return}
+ if(objectUrl)URL.revokeObjectURL(objectUrl);
+ selected=file;objectUrl=URL.createObjectURL(file);preview.removeAttribute('src');preview.alt='Preview unavailable for this image format';preview.style.display='none';fileName.textContent=file.name;fileSize.textContent=(file.size/1024/1024).toFixed(2)+' MB · Selected photo';if(!/\.(heic|heif|avif|tif|tiff|bmp|ico)$/i.test(file.name)){preview.src=objectUrl;preview.style.display='block'}else{fileSize.textContent+=' · Preview may be unavailable; the server will decode this format';}previewWrap.classList.add('show');update();
+}
+document.getElementById('galleryBtn').onclick=()=>fileInput.click();
+document.getElementById('cameraBtn').onclick=()=>cameraInput.click();
+fileInput.onchange=e=>acceptFile(e.target.files[0]);cameraInput.onchange=e=>acceptFile(e.target.files[0]);
+document.getElementById('removeBtn').onclick=()=>{selected=null;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null;preview.removeAttribute('src');preview.style.display='block';previewWrap.classList.remove('show');fileInput.value='';cameraInput.value='';status.classList.remove('show');update()};
+ageCheck.onchange=update;
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>acceptFile(e.dataTransfer.files[0]));
+
+function prettyLabel(value){return value.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())}
+function safeText(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+function renderReport(data){
+ const results=document.getElementById('results'), cats=document.getElementById('categoryResults'), styling=document.getElementById('stylingResults');
+ cats.replaceChildren();styling.replaceChildren();
+ document.getElementById('overall').textContent='Overall structure score: '+data.overall_score.toFixed(1)+'/10';
+ document.getElementById('limitations').textContent=(data.limitations||'Subjective visual estimate; not a scientific measurement.')+' Assessed '+data.scored_categories+' of '+data.total_categories+' categories.';
+ Object.entries(data.categories).forEach(([key,item])=>{
+  const card=document.createElement('div');card.style.cssText='padding:14px 0;border-bottom:1px solid #ffffff18';
+  const head=document.createElement('div');head.style.cssText='display:flex;justify-content:space-between;gap:12px;font-weight:750;font-size:13px';
+  head.append(safeText('span',prettyLabel(key)),safeText('span',item.score===null?'Not assessable':Number(item.score).toFixed(1)+'/10'));
+  const note=safeText('p',item.observation||'No clear observation available.');note.style.cssText='color:#aaa5b2;font-size:12px;line-height:1.6;margin:7px 0 0';
+  const confidence=safeText('small','Confidence: '+(item.confidence||'not stated'));confidence.style.color='#b994e7';
+  card.append(head,note,confidence);cats.append(card);
+ });
+ Object.entries(data.styling||{}).forEach(([key,items])=>{
+  if(!Array.isArray(items)||!items.length)return;
+  const section=document.createElement('div');section.style.cssText='padding:12px 0;border-bottom:1px solid #ffffff18';
+  const heading=safeText('b',prettyLabel(key));heading.style.fontSize='13px';section.append(heading);
+  items.forEach(item=>{const p=safeText('p',(item.suggestion||'')+' — '+(item.reason||''));p.style.cssText='font-size:12px;color:#bdb8c7;line-height:1.55;margin:8px 0';section.append(p)});
+  styling.append(section);
+ });
+ results.style.display='block';results.scrollIntoView({behavior:'smooth',block:'start'});
+}
+analyzeBtn.onclick=async()=>{
+ if(!selected||!ageCheck.checked)return;
+ clearMessage();status.textContent='Analyzing your photo… Please keep this page open.';status.classList.add('show');analyzeBtn.disabled=true;analyzeBtn.textContent='Analyzing…';
+ const form=new FormData();form.append('photo',selected,selected.name);form.append('adult_confirmed','true');
+ try{
+  const response=await fetch('/api/analyze',{method:'POST',body:form});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.detail||'Analysis failed. Please try again.');
+  renderReport(data);status.textContent='Analysis complete. Your uploaded photo was processed for this request.';
+ }catch(error){
+  status.textContent='';message(error.message+' The AI backend must be running and connected to this page.');
+ }finally{analyzeBtn.disabled=false;analyzeBtn.textContent='Continue to analysis';update()}
+};
+
+</script>
+</body>
+</html>

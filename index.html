@@ -173,6 +173,41 @@ function renderReport(data){
 }
 analyzeBtn.onclick=async()=>{
  if(!selected)return;
+  if(!ageCheck.checked){
+ clearMessage();
+ status.textContent='Under-18 safe mode: general style guidance only. Your photo will not be uploaded.';
+ status.classList.add('show');
+
+ const results=document.getElementById('results');
+ const styling=document.getElementById('stylingResults');
+ const cats=document.getElementById('categoryResults');
+
+ cats.replaceChildren();
+ styling.replaceChildren();
+
+ document.getElementById('overall').textContent='General style guidance';
+ document.getElementById('limitations').textContent='General suggestions only. No facial scoring or personalized AI assessment.';
+
+ const tips=[
+ ['Hairstyles','Choose a comfortable hairstyle that suits your hair texture.'],
+ ['Eyewear','Choose comfortable frames that fit securely.'],
+ ['Clothing','Try different styles and collars based on your preference.'],
+ ['Colors','Choose colors you enjoy wearing.'],
+ ['Accessories','Choose comfortable accessories for your daily activities.']
+ ];
+
+ tips.forEach(([title,body])=>{
+  const card=document.createElement('div');
+  const h=safeText('b',title);
+  const p=safeText('p',body);
+  card.append(h,p);
+  styling.append(card);
+ });
+
+ results.style.display='block';
+ results.scrollIntoView({behavior:'smooth',block:'start'});
+ return;
+  }
  clearMessage();status.textContent='Analyzing your photo… Please keep this page open.';status.classList.add('show');analyzeBtn.disabled=true;analyzeBtn.textContent='Analyzing…';
  const form=new FormData();form.append('photo',selected,selected.name);form.append('adult_confirmed','true');
  try{

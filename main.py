@@ -19,7 +19,7 @@ MAX_SIDE = 6000
 ALLOWED_FORMATS = {"JPEG": "image/jpeg", "PNG": "image/png", "WEBP": "image/webp", "GIF": "image/gif", "HEIF": "image/heif", "HEIC": "image/heic", "AVIF": "image/avif", "BMP": "image/bmp", "TIFF": "image/tiff", "ICO": "image/x-icon"}
 
 app = FastAPI(title="FaceMeter API", version="0.1.0")
-FRONTEND_FILE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "index.html"))
+FRONTEND_FILE = os.path.abspath(os.path.join(os.path.dirname(__file__), "index.html"))
 
 # Restrict this list to your deployed frontend origin before production.
 allowed_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")

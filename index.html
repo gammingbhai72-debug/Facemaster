@@ -128,7 +128,7 @@ const fileInput=document.getElementById('fileInput'),cameraInput=document.getEle
 let selected=null,objectUrl=null;
 function message(text){notice.textContent=text;notice.classList.add('show')}
 function clearMessage(){notice.textContent='';notice.classList.remove('show')}
-function update(){const ready=!!selected&&ageCheck.checked;analyzeBtn.disabled=!ready;analyzeBtn.classList.toggle('ready',ready)}
+function update(){const ready=!!selected;analyzeBtn.disabled=!ready;analyzeBtn.classList.toggle('ready',ready)}
 function acceptFile(file){
  clearMessage();status.classList.remove('show');
  if(!file)return;

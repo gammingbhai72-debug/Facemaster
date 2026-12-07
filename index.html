@@ -172,7 +172,7 @@ function renderReport(data){
  results.style.display='block';results.scrollIntoView({behavior:'smooth',block:'start'});
 }
 analyzeBtn.onclick=async()=>{
- if(!selected||!ageCheck.checked)return;
+ if(!selected)return;
  clearMessage();status.textContent='Analyzing your photo… Please keep this page open.';status.classList.add('show');analyzeBtn.disabled=true;analyzeBtn.textContent='Analyzing…';
  const form=new FormData();form.append('photo',selected,selected.name);form.append('adult_confirmed','true');
  try{
